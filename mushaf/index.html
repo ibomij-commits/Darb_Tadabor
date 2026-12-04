@@ -1,0 +1,45 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المصحف كما في الكتاب — درب التدبر</title>
+<style>
+@font-face{font-family:BSML;src:url(fonts/bsml.woff)}
+@font-face{font-family:SURAH;src:url(fonts/surahname.woff)}
+body{margin:0;background:#f3ecd9;font-family:'Noto Naskh Arabic',serif;color:#222}
+header{display:flex;gap:8px;align-items:center;justify-content:center;padding:10px;background:#1f3d36;color:#fff;position:sticky;top:0;z-index:2;flex-wrap:wrap}
+header input,header button{font-size:16px;padding:6px 10px;border-radius:6px;border:0}
+header input{width:90px;text-align:center}
+#pg{max-width:620px;margin:14px auto;background:#fffdf5;border:1px solid #c9b98a;box-shadow:0 2px 10px #0003;padding:18px 14px}
+.ln{white-space:nowrap;text-align:center;overflow:hidden;line-height:1.75}
+.hd{font-family:SURAH;font-size:46px;text-align:center;border:2px double #8a6d2f;margin:6px 0;padding:2px;background:#f4ead0}
+.bs{font-family:BSML;font-size:26px;text-align:center}
+.foot{text-align:center;font-size:14px;color:#666;margin-top:8px}
+.v:hover{background:#ffe9a8;cursor:pointer}
+</style></head><body>
+<header><button id="nx">‹ التالية</button><span>صفحة</span><input id="n" type="number" min="1" max="604" value="2"><button id="pv">السابقة ›</button><span>أو آية</span><input id="r" placeholder="2:255"><button id="go">اذهب</button></header>
+<div id="pg"></div>
+<script>
+let D=[],byPage={},idx={},loaded={};
+function font(p){const f='P'+p;if(loaded[f])return f;loaded[f]=1;const st=document.createElement('style');st.textContent=`@font-face{font-family:${f};src:url(fonts/p${String(p).padStart(3,'0')}.woff)}`;document.head.appendChild(st);return f}
+function render(p){
+ p=Math.max(1,Math.min(604,p));document.getElementById('n').value=p;const f=font(p),box=document.getElementById('pg');box.innerHTML='';
+ const vs=byPage[p]||[];
+ const wrap=document.createElement('div');
+ const addLine=(L,ff)=>{if(!L.trim())return;const d=document.createElement('div');d.className='ln';d.style.fontFamily=ff;d.textContent=L;wrap.appendChild(d)};
+ let cur='';
+ const flush=()=>{for(const L of cur.split('\n'))addLine(L,f);cur=''};
+ for(const v of vs){
+  if(v[1]===1){flush();const h=document.createElement('div');h.className='hd';h.textContent='surah'+String(v[0]).padStart(3,'0');wrap.appendChild(h);
+   if(p!==1&&p!==187){font(1);addLine(' ﱁ  ﱂﱃﱄ','P1')}}
+  cur+=v[3];}
+ flush();
+ const lines=[...wrap.querySelectorAll('.ln')].map(d=>d.textContent);
+ box.appendChild(wrap);
+ const fs=Math.min(30,(box.clientWidth-28)/ 1);
+ wrap.querySelectorAll('.ln').forEach(d=>d.style.fontSize=Math.max(16,Math.min(34,box.clientWidth/13))+'px');
+ const ft=document.createElement('div');ft.className='foot';ft.textContent=p;box.appendChild(ft);
+ history.replaceState(null,'','?p='+p);
+}
+fetch('qcf.json').then(r=>r.json()).then(d=>{D=d;for(const v of d){(byPage[v[2]]||=[]).push(v);idx[v[0]+':'+v[1]]=v[2]}
+ const q=new URLSearchParams(location.search);const a=q.get('a');render(a&&idx[a]?idx[a]:(+q.get('p')||2))});
+n.onchange=()=>render(+n.value);nx.onclick=()=>render(+n.value-1);pv.onclick=()=>render(+n.value+1);
+go.onclick=()=>{const p=idx[r.value.trim()];if(p)render(p)};
+</script></body></html>
