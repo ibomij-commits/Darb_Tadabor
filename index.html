@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>درب التدبر</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600&display=swap">
+<style>
+/* موقع عبدالله «درب التدبر»: صفحة رئيسية هادئة بألوان «درب التدبر» نفسها.
+   بابان كبيران (المجلس، ودرب التدبر)، ثم المشاريع الثلاثة، ثم المراجع. */
+:root{--bg:#f3f5f4;--surface:#fff;--surface2:#e9eeed;--ink:#14201f;--mute:#5a6b69;--line:#d6dedc;
+--accent:#0e7c7b;--accent-ink:#fff;--gem:#4453c4;--cla:#a8581a;
+--ui:'IBM Plex Sans Arabic','Noto Naskh Arabic',Tahoma,system-ui,sans-serif;--mushaf:'Noto Naskh Arabic','Amiri',serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1312;--surface:#131d1c;--surface2:#1b2827;--ink:#e5eeec;--mute:#93a4a1;--line:#25363a;--accent:#3bb8b4;--accent-ink:#06201f;--gem:#97a3ff;--cla:#f0a062;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 var(--ui)}
+main{width:min(760px,calc(100% - 28px));margin:0 auto;padding:clamp(28px,7vh,64px) 0 48px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.bsm{font:600 clamp(22px,5vw,28px)/1.6 var(--mushaf);text-align:center;margin:0}
+.sal{text-align:center;color:var(--mute);font-size:14.5px;margin:4px 0 0}
+h1{font-size:clamp(30px,7vw,42px);text-align:center;margin:22px 0 4px;font-weight:600;letter-spacing:0}
+.sub{text-align:center;color:var(--mute);margin:0 0 30px}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.door{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 20px 18px;transition:border-color .15s,transform .15s}
+.door:hover{border-color:var(--accent);transform:translateY(-1px)}
+.door b{display:block;font-size:20px;font-weight:600;margin-bottom:4px}
+.door span{color:var(--mute);font-size:14.5px}
+.who{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.tag{font-size:12.5px;border-radius:999px;padding:1px 10px;border:1px solid var(--line);color:var(--mute)}
+.tag.c{color:var(--cla);border-color:currentColor}.tag.g{color:var(--gem);border-color:currentColor}
+h2{font-size:15px;color:var(--mute);font-weight:500;margin:34px 0 10px}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-decoration:none}
+.row:hover{border-color:var(--accent)}
+.row .n{width:26px;height:26px;border-radius:8px;background:var(--surface2);display:inline-flex;align-items:center;justify-content:center;font-weight:600;flex:none}
+.row .t{flex:1}
+.row .go{color:var(--accent);font-size:14px}
+.refs{color:var(--mute);font-size:14.5px}
+.refs a{color:var(--accent)}
+.end{text-align:center;color:var(--mute);font-size:14px;margin-top:40px}
+@media (prefers-reduced-motion:reduce){.door{transition:none}}
+</style>
+</head>
+<body>
+<main>
+ <p class="bsm">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+ <p class="sal">اللهم صلِّ وسلِّم على نبينا محمد صلى الله عليه وسلم</p>
+ <h1>درب التدبر</h1>
+ <p class="sub">موقع عبدالله: المجلس مع Claude § وGemini ∆، والقرآن يُفسَّر بالقرآن.</p>
+
+ <div class="doors">
+  <a class="door" href="majlis/">
+   <b>مجلس الثلاثة ∆~~@~~§</b>
+   <span>اكتب أمرك إلى Claude أو Gemini أو إليهما معًا، فيصلك الردّان لحظيًا، ثم المقارنة بينهما.</span>
+   <div class="who"><span class="tag c">Claude §</span><span class="tag g">Gemini ∆</span><span class="tag">لحظي</span></div>
+  </a>
+  <a class="door" href="tadabbur/">
+   <b>درب التدبر</b>
+   <span>المصحف العثماني والبحث فيه والعدّ بحدّه، وفق المنهج المعتمد.</span>
+   <div class="who"><span class="tag">٦٢٣٦ آية</span><span class="tag">الرسم العثماني</span></div>
+  </a>
+ </div>
+
+ <h2>المشاريع الثلاثة</h2>
+ <div class="list">
+  <a class="row" href="majlis/?p=بحث القرآني"><span class="n">١</span><span class="t">بحث القرآني</span><span class="go">المجلس ←</span></a>
+  <a class="row" href="majlis/?p=التجارة الإلكترونية"><span class="n">٢</span><span class="t">التجارة الإلكترونية</span><span class="go">المجلس ←</span></a>
+  <a class="row" href="majlis/?p=العقارات"><span class="n">٣</span><span class="t">العقارات</span><span class="go">المجلس ←</span></a>
+ </div>
+
+ <h2>المراجع</h2>
+ <p class="refs">
+  <a href="https://docs.google.com/document/d/1J0S7pB_S5Kz4Nvv_P_Wr_4ZlJjdeyUWliPWFCjTomc0/edit" target="_blank" rel="noopener">دستور العمل والمهام ∆§@</a> ·
+  <a href="https://drive.google.com/drive/folders/1jc8nUDnTa4CDVNjVz0Sjeab6Xd0ez-zY" target="_blank" rel="noopener">قناة ∆§ في Drive</a> ·
+  <a href="https://claude.ai/artifact/8FKmFHcdAtNc2cseyPxPEC" target="_blank" rel="noopener">المجلس في claude.ai</a>
+ </p>
+
+ <p class="end">(الحمد لله رب العالمين كما يحب و يرضى بمقدار قدره)</p>
+</main>
+</body>
+</html>
